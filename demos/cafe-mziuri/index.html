@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafe Mziuri — Social Cafe &amp; Garden Pavilion in Mziuri Park, Tbilisi</title>
+  <meta name="description" content="Cafe Mziuri (კაფე მზიური) — an inclusive social cafe, seasonal kitchen, and cultural gathering place tucked inside Mziuri Park, Vake, Tbilisi.">
+  <link rel="icon" type="image/png" href="assets/logo-mziuri.png">
+
+  <!-- Curated Editorial Typography (Latin + Georgian) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&family=Noto+Sans+Georgian:wght@400;500;600&family=Noto+Serif+Georgian:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Scroll Progress Rail -->
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail__fill" id="scrollRailFill"></div>
+  </div>
+
+  <!-- Editorial Preloader Curtain (<0.85s) -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain__inner">
+      <img src="assets/logo-mziuri.png" alt="Cafe Mziuri emblem" class="curtain__logo" width="64" height="64">
+      <div class="curtain__wordmark">
+        <span class="curtain__en">CAFE MZIURI</span>
+        <span class="curtain__ka">კაფე მზიური · თბილისი</span>
+      </div>
+      <div class="curtain__bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Spring Custom Cursor (Fine Pointers Only) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <span class="custom-cursor__label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a href="#hero" class="brand" aria-label="Cafe Mziuri Home">
+        <img src="assets/logo-mziuri.png" alt="Cafe Mziuri sun column logo" class="brand__mark" width="38" height="38">
+        <span class="brand__text">
+          <span class="brand__name" data-i18n="brandName">Cafe Mziuri</span>
+          <span class="brand__sub" data-i18n="brandSub">Mziuri Park · Vake</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="#story" data-i18n="navStory">Story</a>
+        <a href="#menu" data-i18n="navMenu">Menu</a>
+        <a href="#mission" data-i18n="navMission">Social Mission</a>
+        <a href="#gallery" data-i18n="navGallery">Gallery</a>
+        <a href="#visit" data-i18n="navVisit">Visit</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language between English and Georgian">
+          <span class="lang-toggle__opt is-active" data-lang-opt="en">EN</span>
+          <span class="lang-toggle__sep">/</span>
+          <span class="lang-toggle__opt" data-lang-opt="ka">ქარ</span>
+        </button>
+
+        <button class="btn btn--sun btn--sm magnetic" id="openReserveHeader" type="button" data-cursor="BOOK" data-i18n="btnReserve">
+          Reserve a Table
+        </button>
+
+        <button class="menu-burger" id="menuBurger" type="button" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
+      <a href="#story" data-i18n="navStory">Story</a>
+      <a href="#menu" data-i18n="navMenu">Menu</a>
+      <a href="#mission" data-i18n="navMission">Social Mission</a>
+      <a href="#gallery" data-i18n="navGallery">Gallery</a>
+      <a href="#visit" data-i18n="navVisit">Visit</a>
+    </nav>
+    <div class="mobile-drawer__meta">
+      <p>23 Ilia Chavchavadze Ave, Mziuri Park</p>
+      <a href="tel:+995577687575">+995 577 68 75 75</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- BAND 1: FULL-BLEED CINEMATIC HERO WITH THREE.JS SUNLIT MOTES & 3D CARD -->
+    <section class="hero" id="hero">
+      <div class="hero__media" id="heroParallax">
+        <img src="assets/hero-pavilion.webp" alt="Cafe Mziuri pavilion and sunlit stone terrace under plane trees in Mziuri Park, Tbilisi" class="hero__img" fetchpriority="high">
+        <div class="hero__scrim"></div>
+      </div>
+
+      <!-- Interactive Three.js WebGL Sunlight Particle Field -->
+      <canvas id="heroWebgl" class="hero__canvas" aria-hidden="true"></canvas>
+
+      <div class="hero__container">
+        <div class="hero__content">
+          <div class="hero__status-row">
+            <span class="live-pill" id="heroLivePill">
+              <span class="live-pill__dot" aria-hidden="true"></span>
+              <span class="live-pill__text" data-live-status>Open Today · 10:00 – 22:00</span>
+            </span>
+            <span class="coord-chip">41°42'38"N · 44°46'08"E</span>
+          </div>
+
+          <h1 class="hero__title">
+            <span class="reveal-line"><span data-i18n="heroLine1">A sunlit table in the</span></span>
+            <span class="reveal-line"><span class="is-italic" data-i18n="heroLine2">heart of Vere Valley.</span></span>
+          </h1>
+
+          <p class="hero__lead" data-i18n="heroLead">
+            An inclusive social cafe and seasonal kitchen inside Mziuri Park — where morning espresso, accessible design, and community culture gather beneath the trees.
+          </p>
+
+          <div class="hero__ctas">
+            <a href="#menu" class="btn btn--sun magnetic" data-cursor="MENU" data-i18n="heroCtaPrimary">
+              Explore the Menu
+            </a>
+            <a href="#visit" class="btn btn--ghost magnetic" data-cursor="MAP" data-i18n="heroCtaSecondary">
+              Directions &amp; Hours
+            </a>
+          </div>
+        </div>
+
+        <!-- Lerped 3D Perspective Storefront Proof Card -->
+        <aside class="hero-card tilt-3d" data-cursor="VIEW" aria-label="Cafe Mziuri Highlights">
+          <div class="tilt-3d__glare"></div>
+          <div class="hero-card__frame">
+            <img src="assets/park-autumn.jpg" alt="Aerial autumn view of Mziuri Park canopy and Cafe Mziuri pavilion" loading="eager">
+            <span class="hero-card__rating tilt-3d__pop">
+              <span class="star" aria-hidden="true">★</span>
+              <span>4.5</span>
+              <span class="hero-card__rating-label" data-i18n="heroRatingLabel">Mziuri Park Favorite</span>
+            </span>
+          </div>
+          <div class="hero-card__body">
+            <span class="hero-card__eyebrow" data-i18n="heroCardEyebrow">Social Enterprise · Est. 2016</span>
+            <p class="hero-card__copy" data-i18n="heroCardCopy">
+              Universal-design pavilion with Braille menus, wheelchair-friendly terrace, and 100% Meat-Free Mondays.
+            </p>
+            <div class="hero-card__facts">
+              <span data-i18n="factAccessible">Wheelchair Accessible</span>
+              <span data-i18n="factBraille">Braille Menu</span>
+              <span data-i18n="factPet">Pet &amp; Kid Friendly</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <a href="#story" class="hero__scroll-cue" aria-label="Scroll to our story">
+        <span data-i18n="scrollCue">Scroll</span>
+        <span class="hero__scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- BAND 2: VELOCITY-REACTIVE EDITORIAL MARQUEE -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <div class="marquee-group">
+          <span>23 ILIA CHAVCHAVADZE AVE · MZIURI PARK</span>
+          <span class="sep">✦</span>
+          <span>SOCIAL ENTERPRISE · სოციალური საწარმო</span>
+          <span class="sep">✦</span>
+          <span>MEAT FREE MONDAY · უხორცო ორშაბათი</span>
+          <span class="sep">✦</span>
+          <span>UNIVERSAL DESIGN &amp; BRAILLE MENUS</span>
+          <span class="sep">✦</span>
+          <span>CHEF MISHO AVSAJANISHVILI</span>
+          <span class="sep">✦</span>
+        </div>
+        <div class="marquee-group">
+          <span>23 ILIA CHAVCHAVADZE AVE · MZIURI PARK</span>
+          <span class="sep">✦</span>
+          <span>SOCIAL ENTERPRISE · სოციალური საწარმო</span>
+          <span class="sep">✦</span>
+          <span>MEAT FREE MONDAY · უხორცო ორშაბათი</span>
+          <span class="sep">✦</span>
+          <span>UNIVERSAL DESIGN &amp; BRAILLE MENUS</span>
+          <span class="sep">✦</span>
+          <span>CHEF MISHO AVSAJANISHVILI</span>
+          <span class="sep">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BAND 3: PINNED SCROLL-DRIVEN 3D STORYTELLING (LIGHT SAND) -->
+    <section class="story-section" id="story">
+      <div class="story-track" id="storyTrack">
+        <div class="story-sticky">
+          <div class="story-grid">
+            <!-- Left Column: Narrative Chapters -->
+            <div class="story-copy">
+              <span class="eyebrow" data-i18n="storyEyebrow">01 / Our Story · Vere Valley</span>
+              <h2 class="section-title" data-i18n="storyHeadline">
+                Born from Nodar Dumbadze's dream of a sunny city.
+              </h2>
+
+              <div class="story-progress-rail" aria-hidden="true">
+                <div class="story-progress-rail__fill" id="storyRailFill"></div>
+              </div>
+
+              <div class="story-chapters" id="storyChapters">
+                <article class="story-chapter is-active" data-chapter="0">
+                  <span class="story-chapter__num">01</span>
+                  <div>
+                    <h3 data-i18n="chap1Title">1982 · The Sunny City Vision</h3>
+                    <p data-i18n="chap1Body">
+                      Writer Nodar Dumbadze imagined Mziuri Park as a magical, joyful city for children and neighbors in Vere Valley. After turbulent years in the 1990s, the iconic pavilion was reborn in 2016 as a living social enterprise.
+                    </p>
+                  </div>
+                </article>
+
+                <article class="story-chapter" data-chapter="1">
+                  <span class="story-chapter__num">02</span>
+                  <div>
+                    <h3 data-i18n="chap2Title">Universal Design &amp; Braille Menus</h3>
+                    <p data-i18n="chap2Body">
+                      Built so every neighbor belongs equally: step-free pathways, wheelchair-accessible tables, tactile Braille menus, infant-care facilities, and open cultural programming for all abilities.
+                    </p>
+                  </div>
+                </article>
+
+                <article class="story-chapter" data-chapter="2">
+                  <span class="story-chapter__num">03</span>
+                  <div>
+                    <h3 data-i18n="chap3Title">Architecture &amp; Chef Misho's Kitchen</h3>
+                    <p data-i18n="chap3Body">
+                      Behind Irakli Maskharashvili's gabled glass pavilion and Vano Chelidze's warm wood interior, Chef Misho Avsajanishvili crafts crisp, health-forward Georgian-inspired plates and seasonal bakes.
+                    </p>
+                  </div>
+                </article>
+
+                <article class="story-chapter" data-chapter="3">
+                  <span class="story-chapter__num">04</span>
+                  <div>
+                    <h3 data-i18n="chap4Title">Every Cup Gives Back to the Park</h3>
+                    <p data-i18n="chap4Body">
+                      Cafe Mziuri reinvests its surplus into Mziuri Park's greenery, emerging artists, environmental workshops, and civic initiatives — turning an afternoon espresso into lasting community care.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Right Column: 3D Perspective Stage Crossfading Real Archive & Venue Photos -->
+            <div class="story-stage-wrap">
+              <div class="story-stage tilt-3d" id="storyStage" data-cursor="STORY">
+                <div class="tilt-3d__glare"></div>
+                <figure class="story-frame is-active" data-frame="0">
+                  <img src="assets/archive-1982.webp" alt="Archival 1982 photograph of the original Mziuri Park cafe pavilion with bell-shaped canopies">
+                  <figcaption class="tilt-3d__pop" data-i18n="cap0">1982 Archive · Original Vere Valley Pavilion</figcaption>
+                </figure>
+                <figure class="story-frame" data-frame="1">
+                  <img src="assets/braille-menu.webp" alt="Guest reading Cafe Mziuri's tactile Braille menu beside a morning espresso">
+                  <figcaption class="tilt-3d__pop" data-i18n="cap1">Tactile Braille Menu · Universal Hospitality</figcaption>
+                </figure>
+                <figure class="story-frame" data-frame="2">
+                  <img src="assets/chef-misho.png" alt="Chef Misho Avsajanishvili inside Cafe Mziuri's sunlit interior">
+                  <figcaption class="tilt-3d__pop" data-i18n="cap2">Chef Misho Avsajanishvili · Culinary Direction</figcaption>
+                </figure>
+                <figure class="story-frame" data-frame="3">
+                  <img src="assets/courtyard-twilight.jpg" alt="Aerial twilight view of Cafe Mziuri's string-lit park terrace full of community guests">
+                  <figcaption class="tilt-3d__pop" data-i18n="cap3">Twilight in Mziuri · Community &amp; Culture</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 4: INTERACTIVE PAIRING CONCIERGE & MENU LEDGER (DEEP CANOPY DARK) -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="menu-header reveal-up">
+          <div>
+            <span class="eyebrow eyebrow--sun" data-i18n="menuEyebrow">02 / Seasonal Kitchen &amp; Coffee</span>
+            <h2 class="section-title section-title--light" data-i18n="menuTitle">
+              Honest ingredients, seasonal warmth.
+            </h2>
+          </div>
+          <div class="menu-header__note">
+            <div class="braille-badge" title="Braille menus available at every table">
+              <span class="braille-dots" aria-hidden="true">⠏⠗⠑⠛</span>
+              <span data-i18n="brailleNote">Braille &amp; Plant-Based Menus Available</span>
+            </div>
+            <p class="menu-header__sub" data-i18n="menuDisclaimer">
+              Sample seasonal menu inspired by Chef Misho's kitchen · Every Monday is 100% Meat-Free.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Guest Mood / Pairing Concierge -->
+        <div class="concierge reveal-up" aria-label="Interactive Pairing Concierge">
+          <div class="concierge__controls">
+            <span class="concierge__label" data-i18n="conciergePrompt">Choose your park mood for a curated pairing:</span>
+            <div class="concierge__pills" role="group" aria-label="Guest Mood Selector">
+              <button class="mood-pill is-active" type="button" data-mood="morning" data-i18n="moodMorning">Morning Sun</button>
+              <button class="mood-pill" type="button" data-mood="brunch" data-i18n="moodBrunch">Slow Brunch</button>
+              <button class="mood-pill" type="button" data-mood="plant" data-i18n="moodPlant">Meat-Free Monday</button>
+              <button class="mood-pill" type="button" data-mood="work" data-i18n="moodWork">Quiet Laptop Hour</button>
+            </div>
+          </div>
+
+          <div class="concierge__result" id="conciergeResult">
+            <div class="concierge__thumb">
+              <img src="assets/dish-espresso.png" alt="Paired drink and dish preview" id="conciergeImg">
+            </div>
+            <div class="concierge__info">
+              <span class="concierge__tag" id="conciergeTag">CURATED PAIRING</span>
+              <h3 class="concierge__combo" id="conciergeCombo">Double Espresso + Poached Egg Herb Tartine</h3>
+              <p class="concierge__note" id="conciergeNote">Crisp morning light on the wooden terrace with velvety crema and garden tarragon notes.</p>
+            </div>
+            <div class="concierge__price-box">
+              <span class="concierge__price-label" data-i18n="pairingTotal">Pairing Total</span>
+              <strong class="concierge__total" id="conciergeTotal">27 ₾</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu Ledger + 3D Dish Spotlight Split -->
+        <div class="menu-workspace">
+          <div class="menu-ledger-wrap">
+            <div class="menu-tabs" role="tablist" aria-label="Menu Categories">
+              <button class="menu-tab is-active" role="tab" aria-selected="true" data-cat="brunch" type="button" data-i18n="tabBrunch">All-Day Brunch</button>
+              <button class="menu-tab" role="tab" aria-selected="false" data-cat="bowls" type="button" data-i18n="tabBowls">Bowls &amp; Mains</button>
+              <button class="menu-tab" role="tab" aria-selected="false" data-cat="monday" type="button" data-i18n="tabMonday">Meat-Free Monday</button>
+              <button class="menu-tab" role="tab" aria-selected="false" data-cat="coffee" type="button" data-i18n="tabCoffee">Coffee &amp; Botanicals</button>
+            </div>
+
+            <div class="menu-list" id="menuList" role="tabpanel">
+              <!-- Populated dynamically by app.js for crisp crossfade & hover spotlight -->
+            </div>
+          </div>
+
+          <aside class="spotlight-col">
+            <div class="spotlight-card tilt-3d" id="spotlightCard" data-cursor="TASTE">
+              <div class="tilt-3d__glare"></div>
+              <div class="spotlight-card__img-wrap">
+                <img src="assets/brunch-plate.jpg" alt="Menu item spotlight photograph" id="spotlightImg">
+                <span class="spotlight-card__badge tilt-3d__pop" id="spotlightBadge">House Favorite</span>
+              </div>
+              <div class="spotlight-card__body">
+                <div class="spotlight-card__top">
+                  <span class="spotlight-card__cat" id="spotlightCat">All-Day Brunch</span>
+                  <span class="spotlight-card__price" id="spotlightPrice">19 ₾</span>
+                </div>
+                <h3 class="spotlight-card__title" id="spotlightTitle">Vere Valley Poached Egg Tartine</h3>
+                <p class="spotlight-card__desc" id="spotlightDesc">
+                  Toasted sourdough layered with whipped herbed ricotta, roasted cherry tomatoes, toasted Kakhetian walnuts, and fresh tarragon.
+                </p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 5: ARCHITECTURE, ACCESSIBILITY & SOCIAL PILLARS (WARM LINEN) -->
+    <section class="mission-section" id="mission">
+      <div class="container">
+        <div class="mission-grid">
+          <div class="mission-visual reveal-up">
+            <div class="mission-visual__main tilt-3d" data-cursor="SPACE">
+              <div class="tilt-3d__glare"></div>
+              <img src="assets/interior-bar.webp" alt="Cafe Mziuri sunlit interior designed by Vano Chelidze with timber ceiling and colorful tiled espresso counter" loading="lazy">
+              <span class="mission-visual__tag tilt-3d__pop" data-i18n="archCredit">Architecture: Irakli Maskharashvili · Interior: Vano Chelidze</span>
+            </div>
+            <div class="mission-visual__inset">
+              <img src="assets/inclusive-space.webp" alt="Wheelchair user working comfortably with coffee inside Cafe Mziuri" loading="lazy">
+            </div>
+          </div>
+
+          <div class="mission-content reveal-up">
+            <span class="eyebrow" data-i18n="missionEyebrow">03 / Inclusive Hospitality</span>
+            <h2 class="section-title" data-i18n="missionTitle">
+              Designed for everyone who walks, rolls, or wanders through the park.
+            </h2>
+            <p class="mission-lead" data-i18n="missionLead">
+              Cafe Mziuri proves that warmth and social responsibility belong at the same table. From step-free ramps and sensory-considerate seating to zero-meat Mondays and youth art nights, hospitality here is an open invitation.
+            </p>
+
+            <div class="impact-ledger">
+              <div class="impact-row">
+                <span class="impact-row__index">01</span>
+                <div>
+                  <h3 data-i18n="pillar1Title">Accessible From Gate to Table</h3>
+                  <p data-i18n="pillar1Body">Level terrace access, wheelchair-calibrated tables, baby-changing facilities, and tactile Braille menus in Georgian and English.</p>
+                </div>
+              </div>
+              <div class="impact-row">
+                <span class="impact-row__index">02</span>
+                <div>
+                  <h3 data-i18n="pillar2Title">Meat-Free Monday Partner</h3>
+                  <p data-i18n="pillar2Body">Every Monday the entire kitchen shifts to inventive vegetarian and vegan plates — honoring ecological stewardship without sacrificing comfort.</p>
+                </div>
+              </div>
+              <div class="impact-row">
+                <span class="impact-row__index">03</span>
+                <div>
+                  <h3 data-i18n="pillar3Title">Cultural &amp; Civic Stage</h3>
+                  <p data-i18n="pillar3Body">Open-air film screenings, acoustic evenings, children's edutainment, and space hosted free for environmental and human-rights initiatives.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 6: EDITORIAL PHOTO LOOKBOOK & LIGHTBOX (WARM SAND) -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="gallery-header reveal-up">
+          <div>
+            <span class="eyebrow" data-i18n="galleryEyebrow">04 / Lookbook · Light &amp; Canopy</span>
+            <h2 class="section-title" data-i18n="galleryTitle">
+              Mornings under plane trees, evenings under string lights.
+            </h2>
+          </div>
+          <p class="gallery-header__hint" data-i18n="galleryHint">
+            Click any frame to open the fullscreen editorial lightbox.
+          </p>
+        </div>
+
+        <div class="lookbook-grid">
+          <figure class="lookbook-card lookbook-card--wide tilt-3d reveal-up" data-lightbox="0" data-cursor="ZOOM" tabindex="0" role="button" aria-label="Open photograph: Sunlit Cafe Mziuri patio">
+            <div class="tilt-3d__glare"></div>
+            <img src="assets/patio-greenery.webp" alt="Lush green afternoon patio at Cafe Mziuri with guests seated beneath festoon string lights" loading="lazy">
+            <figcaption class="tilt-3d__pop">
+              <span data-i18n="galCap0">The Park Terrace · Daytime Shade</span>
+            </figcaption>
+          </figure>
+
+          <figure class="lookbook-card tilt-3d reveal-up" data-lightbox="1" data-cursor="ZOOM" tabindex="0" role="button" aria-label="Open photograph: Sunlit espresso cup">
+            <div class="tilt-3d__glare"></div>
+            <img src="assets/dish-espresso.png" alt="Overhead sunlight casting floral shadows beside an espresso cup on wooden table" loading="lazy">
+            <figcaption class="tilt-3d__pop">
+              <span data-i18n="galCap1">Morning Espresso &amp; Wildflowers</span>
+            </figcaption>
+          </figure>
+
+          <figure class="lookbook-card tilt-3d reveal-up" data-lightbox="2" data-cursor="ZOOM" tabindex="0" role="button" aria-label="Open photograph: Interior window bar">
+            <div class="tilt-3d__glare"></div>
+            <img src="assets/interior-windows.webp" alt="Floor-to-ceiling glass window bar overlooking Mziuri Park greenery" loading="lazy">
+            <figcaption class="tilt-3d__pop">
+              <span data-i18n="galCap2">Glass Window Bar · Laptop Corner</span>
+            </figcaption>
+          </figure>
+
+          <figure class="lookbook-card tilt-3d reveal-up" data-lightbox="3" data-cursor="ZOOM" tabindex="0" role="button" aria-label="Open photograph: Smoked salmon sourdough tartine">
+            <div class="tilt-3d__glare"></div>
+            <img src="assets/dish-salmon-tartine.png" alt="Artisan sourdough tartine topped with cured salmon, whipped cream cheese, cucumber and caper berries" loading="lazy">
+            <figcaption class="tilt-3d__pop">
+              <span data-i18n="galCap3">Smoked Salmon &amp; Caper Tartine</span>
+            </figcaption>
+          </figure>
+
+          <figure class="lookbook-card tilt-3d reveal-up" data-lightbox="4" data-cursor="ZOOM" tabindex="0" role="button" aria-label="Open photograph: Garden salad and herb smoothie">
+            <div class="tilt-3d__glare"></div>
+            <img src="assets/dish-garden-bowl.png" alt="Fresh garden vegetable bowl with basil pesto and green herb kefir carafe" loading="lazy">
+            <figcaption class="tilt-3d__pop">
+              <span data-i18n="galCap4">Garden Bowl &amp; Herb Kefir</span>
+            </figcaption>
+          </figure>
+
+          <figure class="lookbook-card lookbook-card--wide tilt-3d reveal-up" data-lightbox="5" data-cursor="ZOOM" tabindex="0" role="button" aria-label="Open photograph: Evening courtyard under string lights">
+            <div class="tilt-3d__glare"></div>
+            <img src="assets/courtyard-twilight.jpg" alt="Warm evening aerial view of Cafe Mziuri courtyard illuminated by warm lamps and string lights" loading="lazy">
+            <figcaption class="tilt-3d__pop">
+              <span data-i18n="galCap5">Golden Hour Into Twilight · Open Until 22:00</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 7: VISIT, LIVE STATUS, REAL GOOGLE MAP & RESERVATION (DEEP FOREST DARK) -->
+    <section class="visit-section" id="visit">
+      <div class="container">
+        <div class="visit-grid">
+          <div class="visit-details reveal-up">
+            <span class="eyebrow eyebrow--sun" data-i18n="visitEyebrow">05 / Visit &amp; Reserve</span>
+            <h2 class="section-title section-title--light" data-i18n="visitTitle">
+              Find us down the park path off Chavchavadze.
+            </h2>
+
+            <div class="visit-live-card">
+              <span class="live-pill live-pill--solid">
+                <span class="live-pill__dot" aria-hidden="true"></span>
+                <span class="live-pill__text" data-live-status>Open Today · 10:00 – 22:00</span>
+              </span>
+              <span class="visit-tz">Tbilisi (UTC+4)</span>
+            </div>
+
+            <dl class="visit-ledger">
+              <div class="visit-ledger__row">
+                <dt data-i18n="labelAddress">Address</dt>
+                <dd>
+                  <span id="addressText" data-i18n="valAddress">23 Ilia Chavchavadze Ave, Mziuri Park, Vake, Tbilisi 0179</span>
+                  <button class="copy-btn" type="button" data-copy="23 Ilia Chavchavadze Ave, Mziuri Park, Tbilisi" data-i18n="btnCopy">Copy</button>
+                </dd>
+              </div>
+              <div class="visit-ledger__row">
+                <dt data-i18n="labelHours">Opening Hours</dt>
+                <dd data-i18n="valHours">Monday – Sunday · 10:00 – 22:00</dd>
+              </div>
+              <div class="visit-ledger__row">
+                <dt data-i18n="labelPhone">Phone</dt>
+                <dd>
+                  <a href="tel:+995577687575">+995 577 68 75 75</a>
+                  <button class="copy-btn" type="button" data-copy="+995577687575" data-i18n="btnCopy">Copy</button>
+                </dd>
+              </div>
+              <div class="visit-ledger__row">
+                <dt data-i18n="labelEmail">Email</dt>
+                <dd>
+                  <a href="mailto:cafemziuri@gmail.com">cafemziuri@gmail.com</a>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="visit-actions">
+              <button class="btn btn--sun magnetic" id="openReserveVisit" type="button" data-cursor="BOOK" data-i18n="btnReserveTerrace">
+                Reserve a Terrace Table
+              </button>
+              <a class="btn btn--ghost magnetic" href="https://www.google.com/maps/search/?api=1&query=41.7104689,44.7688908" target="_blank" rel="noopener noreferrer" data-cursor="MAP" data-i18n="btnOpenMaps">
+                Open in Google Maps
+              </a>
+            </div>
+
+            <div class="visit-socials">
+              <a href="https://www.instagram.com/cafemziuri/" target="_blank" rel="noopener noreferrer">Instagram @cafemziuri</a>
+              <a href="https://www.facebook.com/cafemziuri" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a href="https://www.youtube.com/@cafemziuri" target="_blank" rel="noopener noreferrer">YouTube</a>
+            </div>
+          </div>
+
+          <div class="visit-map-col reveal-up">
+            <div class="map-frame">
+              <iframe
+                title="Cafe Mziuri location on Google Maps inside Mziuri Park, Tbilisi"
+                src="https://maps.google.com/maps?q=41.7104689,44.7688908&z=16&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <p class="map-caption" data-i18n="mapCaption">
+              Step-free entrance accessible via the Vere Valley path from Chavchavadze Ave &amp; Mziuri Park upper stairs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <img src="assets/logo-mziuri.png" alt="Cafe Mziuri emblem" width="40" height="40">
+        <div>
+          <strong>Cafe Mziuri · კაფე მზიური</strong>
+          <span data-i18n="footerTag">Social Enterprise · Mziuri Park, Tbilisi</span>
+        </div>
+      </div>
+      <div class="site-footer__links">
+        <a href="#story" data-i18n="navStory">Story</a>
+        <a href="#menu" data-i18n="navMenu">Menu</a>
+        <a href="#mission" data-i18n="navMission">Social Mission</a>
+        <a href="#gallery" data-i18n="navGallery">Gallery</a>
+        <a href="#visit" data-i18n="navVisit">Visit</a>
+      </div>
+      <p class="site-footer__copy">© 2026 Cafe Mziuri · Redesign Concept Pitch</p>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Thumb-Zone Action Bar (<= 768px) -->
+  <div class="mobile-bar" role="region" aria-label="Quick Actions">
+    <a href="tel:+995577687575" class="mobile-bar__item">
+      <span class="mobile-bar__icon" aria-hidden="true">☎</span>
+      <span data-i18n="mobCall">Call</span>
+    </a>
+    <a href="https://www.google.com/maps/search/?api=1&query=41.7104689,44.7688908" target="_blank" rel="noopener noreferrer" class="mobile-bar__item">
+      <span class="mobile-bar__icon" aria-hidden="true">⌖</span>
+      <span data-i18n="mobDirections">Directions</span>
+    </a>
+    <button type="button" class="mobile-bar__item mobile-bar__item--primary" id="openReserveMobile">
+      <span class="mobile-bar__icon" aria-hidden="true">✦</span>
+      <span data-i18n="mobReserve">Reserve</span>
+    </button>
+  </div>
+
+  <!-- Accessible Reservation <dialog> Modal -->
+  <dialog class="reserve-dialog" id="reserveDialog" aria-labelledby="reserveDialogTitle">
+    <div class="reserve-dialog__card">
+      <button class="dialog-close" id="closeReserveDialog" type="button" aria-label="Close reservation modal">×</button>
+      <span class="eyebrow" data-i18n="modalEyebrow">Table &amp; Terrace Inquiry</span>
+      <h2 id="reserveDialogTitle" class="reserve-dialog__title" data-i18n="modalTitle">Save your spot in the park</h2>
+
+      <form id="reserveForm" class="reserve-form">
+        <div class="form-row">
+          <label>
+            <span data-i18n="fieldDate">Date</span>
+            <input type="date" name="date" id="resDate" required>
+          </label>
+          <label>
+            <span data-i18n="fieldTime">Time</span>
+            <select name="time" id="resTime" required>
+              <option value="10:30">10:30</option>
+              <option value="12:30" selected>12:30</option>
+              <option value="15:00">15:00</option>
+              <option value="18:00">18:00</option>
+              <option value="20:00">20:00</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            <span data-i18n="fieldGuests">Party Size</span>
+            <select name="guests" id="resGuests" required>
+              <option value="2 Guests" data-i18n="optGuests2">2 Guests</option>
+              <option value="4 Guests" data-i18n="optGuests4">4 Guests</option>
+              <option value="6 Guests" data-i18n="optGuests6">6 Guests</option>
+              <option value="8+ Community Table" data-i18n="optGuests8">8+ Community Table</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="fieldSeating">Seating &amp; Access</span>
+            <select name="seating" id="resSeating">
+              <option value="Sunlit Terrace" data-i18n="optSeatTerrace">Sunlit Terrace</option>
+              <option value="Wheelchair-Accessible Table" data-i18n="optSeatWheelchair">Wheelchair-Accessible Table</option>
+              <option value="Quiet Indoor Window" data-i18n="optSeatWindow">Quiet Indoor Window</option>
+              <option value="Braille Menu Requested" data-i18n="optSeatBraille">Braille Menu Requested</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          <span data-i18n="fieldName">Your Name</span>
+          <input type="text" name="name" id="resName" placeholder="Nino / Giorgi" required>
+        </label>
+
+        <button type="submit" class="btn btn--pine btn--full" data-i18n="btnConfirmReq">Prepare Reservation</button>
+      </form>
+
+      <div class="reserve-confirm" id="reserveConfirm" hidden>
+        <p class="reserve-confirm__msg" id="reserveSummary"></p>
+        <div class="reserve-confirm__actions">
+          <a href="tel:+995577687575" class="btn btn--pine" data-i18n="btnCallConfirm">Call +995 577 68 75 75</a>
+          <a id="reserveEmailLink" href="mailto:cafemziuri@gmail.com" class="btn btn--outline" data-i18n="btnEmailConfirm">Send via Email</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Fullscreen Gallery Lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-label="Gallery Lightbox">
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Close lightbox">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" type="button" aria-label="Previous photo">←</button>
+    <figure class="lightbox__stage">
+      <img src="assets/hero-pavilion.webp" alt="Gallery photo preview" id="lightboxImg">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" type="button" aria-label="Next photo">→</button>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Smooth Scroll (Lenis) & Interactive 3D (Three.js) with graceful built-in fallbacks -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
